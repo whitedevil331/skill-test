@@ -73,6 +73,7 @@ export const NoticeForm: React.FC<Props> = ({
   };
 
   const { primaryDependents } = getDependentFields();
+  const isFormValid = Object.keys(errors).length === 0;
   return (
     <form onSubmit={onSubmit}>
       <TextField
@@ -86,7 +87,7 @@ export const NoticeForm: React.FC<Props> = ({
         sx={{ marginTop: '20px' }}
       />
       <TextField
-        {...register('content')}
+        {...register('description')}
         error={Boolean(errors.description)}
         helperText={errors.description?.message}
         type='text'
@@ -237,6 +238,7 @@ export const NoticeForm: React.FC<Props> = ({
         type='submit'
         size='medium'
         variant='contained'
+        disabled={!isFormValid}
         sx={{ margin: '30px 0 10px 0' }}
       >
         Save

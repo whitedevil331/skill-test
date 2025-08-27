@@ -17,8 +17,12 @@ export const RecipientDetailSchema = z.object({
 
 export const NoticeFormSchema = z
   .object({
-    title: z.string().min(1, 'Title is required'),
-    description: z.string().min(1, 'Description is required'),
+    title: z.string().trim().min(1, 'Title is required').max(120, 'Title must be ≤ 120 chars'),
+    description: z
+      .string()
+      .trim()
+      .min(1, 'Description is required')
+      .max(2000, 'Description must be ≤ 2000 chars'),
     status: z.number().min(1, 'Status is required'),
     recipientType: z.enum(['EV', 'SP']),
     recipientRole: z.number().optional(),

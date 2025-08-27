@@ -16,7 +16,7 @@ import { NoticeForm } from '../components';
 
 const initialState: NoticeFormProps = {
   title: '',
-  content: '',
+  description: '',
   status: 0,
   recipientType: 'EV',
   recipientRole: 0,
@@ -30,7 +30,8 @@ export const AddNotice = () => {
 
   const methods = useForm<NoticeFormProps>({
     defaultValues: initialState,
-    resolver: zodResolver(NoticeFormSchema)
+    resolver: zodResolver(NoticeFormSchema),
+    mode: 'onChange'
   });
 
   const onSaveNotice = async (data: NoticeFormProps) => {
